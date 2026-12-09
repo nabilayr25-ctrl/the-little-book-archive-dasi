@@ -1,0 +1,905 @@
+/* ==========================================================================
+   The Little Book Archive — Keepsake Desk Visual System
+   Minimal, visual-driven, strict vertical single-column layout.
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #fbf8f1;
+  --bg-parchment: #f2ead9;
+  --bg-parchment-deep: #e6dac2;
+  --bg-card: #fdfbf6;
+
+  --ink-dark: #2a2118;
+  --ink-body: #3e3226;
+  --ink-muted: #6e5c4a;
+  --ink-faint: #96836f;
+
+  --sepia: #5e4532;
+  --brown-muted: #8a6a4e;
+  --cloth-book: #664934;
+  --cloth-book-dark: #4b3424;
+  --foil-gold: #d6be96;
+  --border-hairline: #d9ccb6;
+  --border-accent: #c2b093;
+  --seal-wax: #8b3a2f;
+  --seal-wax-dark: #68271e;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, Cambria, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(circle at 50% 15%, rgba(255, 252, 245, 0.9), rgba(242, 234, 217, 0.45));
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Subtle paper grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Opening Animation */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: floatIn 0.8s var(--ease-gentle) forwards;
+}
+
+.reveal-1 { animation-delay: 0.08s; }
+.reveal-2 { animation-delay: 0.2s; }
+.reveal-3 { animation-delay: 0.32s; }
+.reveal-4 { animation-delay: 0.44s; }
+
+/* ==========================================================================
+   Strict Vertical Single-Column Keepsake Desk
+   ========================================================================== */
+
+.desk-shell {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Minimal Intro Header */
+.desk-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 3rem;
+}
+
+.archive-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  text-decoration: none;
+}
+
+.desk-intro {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+  max-width: 280px;
+  line-height: 1.45;
+}
+
+/* Vertical Stack of the Three Keepsake Objects */
+.keepsake-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.75rem;
+}
+
+.keepsake-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Object 1: Actual Book Cover (Book Identity)
+   ========================================================================== */
+
+.cover-object {
+  position: relative;
+  width: 196px;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 1px solid rgba(94, 69, 50, 0.22);
+  border-radius: 3px 8px 8px 3px;
+  background: var(--bg-parchment);
+  cursor: pointer;
+  box-shadow:
+    -4px 0 10px rgba(42, 33, 24, 0.08),
+    10px 16px 30px rgba(42, 33, 24, 0.17),
+    0 2px 6px rgba(42, 33, 24, 0.1);
+  transition: transform 0.42s var(--ease-gentle), box-shadow 0.42s var(--ease-gentle);
+  overflow: hidden;
+  outline-offset: 6px;
+}
+
+.cover-object::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(42, 33, 24, 0.18),
+    rgba(255, 255, 255, 0.24),
+    rgba(42, 33, 24, 0.04)
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cover-object:hover,
+.cover-object:focus-visible {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow:
+    -6px 4px 14px rgba(42, 33, 24, 0.1),
+    14px 22px 38px rgba(42, 33, 24, 0.22);
+}
+
+.cover-object:active {
+  transform: scale(0.98);
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 1.35rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(145deg, var(--bg-parchment) 0%, var(--bg-parchment-deep) 100%);
+  color: var(--ink-dark);
+}
+
+.cover-placeholder-ornament {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  border-bottom: 1px solid var(--border-accent);
+  padding-bottom: 0.35rem;
+  width: 100%;
+}
+
+.cover-placeholder-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0.4rem 0;
+}
+
+.cover-placeholder-author {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--sepia);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Object 2: Miniature Illustrated Book (The Blurb)
+   ========================================================================== */
+
+.mini-book-stage {
+  perspective: 900px;
+  display: flex;
+  justify-content: center;
+}
+
+.mini-book {
+  position: relative;
+  width: 126px;
+  height: 162px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  outline-offset: 8px;
+  transition: transform 0.4s var(--ease-gentle);
+}
+
+.mini-book:hover,
+.mini-book:focus-visible {
+  transform: translateY(-5px) rotate(1.2deg);
+}
+
+/* Cream page block underneath the cover */
+.mini-book-pages {
+  position: absolute;
+  inset: 3px 0 3px 6px;
+  background: linear-gradient(to right, #e5dac3 0%, #faf5e8 14%, #f4ebd8 100%);
+  border-radius: 2px 6px 6px 2px;
+  border: 1px solid var(--border-accent);
+  box-shadow:
+    6px 12px 24px rgba(42, 33, 24, 0.16),
+    inset -3px 0 6px rgba(94, 69, 50, 0.1);
+}
+
+/* Silk bookmark ribbon peeking out the bottom */
+.mini-book-ribbon {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 22px;
+  background: var(--seal-wax);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  box-shadow: 0 3px 6px rgba(42, 33, 24, 0.2);
+  transition: transform 0.35s var(--ease-gentle);
+}
+
+.mini-book:hover .mini-book-ribbon {
+  transform: translateX(-50%) translateY(3px);
+}
+
+/* Hinged Front Cover */
+.mini-book-cover {
+  position: absolute;
+  inset: 0 4px 0 0;
+  background: linear-gradient(135deg, var(--cloth-book) 0%, var(--cloth-book-dark) 100%);
+  border-radius: 3px 7px 7px 3px;
+  border: 1px solid rgba(42, 33, 24, 0.45);
+  box-shadow:
+    inset 10px 0 14px rgba(0, 0, 0, 0.22),
+    2px 4px 10px rgba(42, 33, 24, 0.22);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-gentle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.mini-book.is-opening .mini-book-cover {
+  transform: rotateY(-128deg);
+}
+
+/* Stitched spine line */
+.mini-book-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 1px;
+  background: rgba(214, 190, 150, 0.28);
+}
+
+/* Gold-foil debossed frame */
+.mini-book-frame {
+  width: 100%;
+  height: 100%;
+  margin-left: 6px;
+  border: 1px solid rgba(214, 190, 150, 0.45);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--foil-gold);
+}
+
+.mini-book-emblem {
+  width: 28px;
+  height: 28px;
+  opacity: 0.9;
+}
+
+.mini-book-foil-lines {
+  width: 34px;
+  height: 1px;
+  background: rgba(214, 190, 150, 0.5);
+  box-shadow: 0 5px 0 rgba(214, 190, 150, 0.35);
+}
+
+/* ==========================================================================
+   Object 3: Sealed Envelope (A Little Letter)
+   ========================================================================== */
+
+.envelope-stage {
+  perspective: 900px;
+  display: flex;
+  justify-content: center;
+}
+
+.envelope-object {
+  position: relative;
+  width: 218px;
+  height: 140px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline-offset: 8px;
+  transition: transform 0.4s var(--ease-gentle);
+}
+
+.envelope-object:hover,
+.envelope-object:focus-visible {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+/* Envelope Pocket */
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #f5eedf 0%, #e9dec7 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: 4px;
+  box-shadow:
+    0 12px 26px rgba(42, 33, 24, 0.14),
+    0 3px 8px rgba(42, 33, 24, 0.08);
+  overflow: hidden;
+}
+
+/* Envelope diagonal fold lines */
+.envelope-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top right, transparent 49.4%, rgba(150, 131, 111, 0.24) 50%, transparent 50.6%),
+    linear-gradient(to top left, transparent 49.4%, rgba(150, 131, 111, 0.24) 50%, transparent 50.6%);
+  pointer-events: none;
+}
+
+/* Inner peeking stationery card that rises on open */
+.envelope-letter-peek {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 18px;
+  height: 92px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(42, 33, 24, 0.08);
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-gentle), opacity 0.35s ease;
+  z-index: 1;
+}
+
+.envelope-object.is-opening .envelope-letter-peek {
+  transform: translateY(-22px);
+  opacity: 1;
+}
+
+/* Top Triangular Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 78px;
+  background: linear-gradient(180deg, #ede2cc 0%, #f5eedf 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top: 1px solid var(--border-accent);
+  filter: drop-shadow(0 2px 3px rgba(42, 33, 24, 0.12));
+  transform-origin: top center;
+  transition: transform 0.48s var(--ease-gentle);
+  z-index: 2;
+}
+
+.envelope-object.is-opening .envelope-flap {
+  transform: rotateX(165deg);
+}
+
+/* Wax Seal */
+.envelope-seal {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a5483b, var(--seal-wax) 65%, var(--seal-wax-dark));
+  color: #f9efe4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.22),
+    0 3px 8px rgba(42, 33, 24, 0.28);
+  z-index: 3;
+  transition: transform 0.4s var(--ease-gentle), opacity 0.3s ease;
+}
+
+.envelope-object.is-opening .envelope-seal {
+  transform: translateX(-50%) scale(0.75) translateY(-10px);
+  opacity: 0;
+}
+
+.envelope-hand-note {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--ink-muted);
+  opacity: 0.8;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Modals / Overlays
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(34, 26, 18, 0.54);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.modal-backdrop.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(20, 14, 9, 0.32);
+  padding: 2rem 1.5rem 1.75rem;
+  position: relative;
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.4s var(--ease-gentle);
+  text-align: left;
+}
+
+.modal-backdrop.is-visible .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* Page-turn feel for Booklet modal */
+.modal-panel--booklet {
+  background:
+    linear-gradient(to right, rgba(224, 211, 187, 0.35) 0%, transparent 6%),
+    var(--bg-card);
+  border-left: 4px solid var(--cloth-book);
+  transform-origin: left center;
+  transform: perspective(1000px) rotateY(-12deg) scale(0.96);
+}
+
+.modal-backdrop.is-visible .modal-panel--booklet {
+  transform: perspective(1000px) rotateY(0deg) scale(1);
+}
+
+/* Stationery feel for Letter modal */
+.modal-panel--letter {
+  background-color: var(--bg-card);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(194, 176, 147, 0.25) 31px,
+    rgba(194, 176, 147, 0.25) 32px
+  );
+  background-position: 0 1.6rem;
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-parchment);
+  color: var(--sepia);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  z-index: 5;
+}
+
+.modal-close:hover,
+.modal-close:focus-visible {
+  background: var(--bg-parchment-deep);
+  color: var(--ink-dark);
+}
+
+.modal-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  margin: 0 0 0.45rem;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 5vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-dark);
+  margin: 0 0 0.3rem;
+  padding-right: 2.5rem;
+}
+
+.modal-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--sepia);
+  margin: 0 0 1.25rem;
+}
+
+/* Modal 1: Book Identity Details */
+.identity-top {
+  display: flex;
+  gap: 1.15rem;
+  align-items: flex-start;
+  margin-bottom: 1.35rem;
+}
+
+.identity-thumb {
+  width: 78px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--border-hairline);
+  box-shadow: 3px 6px 14px rgba(42, 33, 24, 0.16);
+  flex-shrink: 0;
+}
+
+.biblio-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.biblio-table tr {
+  border-bottom: 1px dashed var(--border-hairline);
+}
+
+.biblio-table th {
+  text-align: left;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.74rem;
+  color: var(--brown-muted);
+  padding: 0.6rem 0.5rem 0.6rem 0;
+  width: 38%;
+  font-weight: 600;
+}
+
+.biblio-table td {
+  padding: 0.6rem 0;
+  color: var(--ink-dark);
+}
+
+/* Modal 2: Official Blurb & Synopsis */
+.blurb-quote {
+  margin: 0 0 1.35rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--brown-muted);
+  background: rgba(242, 234, 217, 0.5);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-dark);
+}
+
+.blurb-quote p {
+  margin: 0 0 0.6rem;
+}
+
+.blurb-quote p:last-child {
+  margin-bottom: 0;
+}
+
+.synopsis-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--sepia);
+  margin: 0 0 0.5rem;
+}
+
+.synopsis-block p {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  color: var(--ink-body);
+}
+
+.source-row {
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-hairline);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.source-row a {
+  color: var(--sepia);
+  text-decoration: underline;
+  text-decoration-color: var(--border-accent);
+  text-underline-offset: 3px;
+}
+
+/* Modal 3: Letter Stationery */
+.letter-date {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--brown-muted);
+  margin: 0 0 0.85rem;
+}
+
+.letter-placeholder-text {
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 2rem;
+  font-size: 0.97rem;
+  margin: 0 0 1.25rem;
+}
+
+.letter-salutation {
+  font-family: 'Dancing Script', var(--font-hand), cursive;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--sepia);
+  line-height: 2rem;
+  margin: 0 0 1rem;
+}
+
+.letter-paragraph {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: #36291e;
+  line-height: 2rem;
+  font-size: 1.18rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 1rem;
+}
+
+.letter-status-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--sepia);
+  background: var(--bg-parchment);
+  border: 1px dashed var(--border-accent);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
+
+.letter-closing {
+  margin: 1.5rem 0 0.15rem;
+  font-family: 'Dancing Script', var(--font-hand), cursive;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--sepia);
+  text-align: right;
+  line-height: 2rem;
+}
+
+.letter-signoff {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--ink-muted);
+  text-align: right;
+  line-height: 1.75rem;
+}
+
+/* ==========================================================================
+   Index Page Styles (Preserved for GitHub Pages Directory)
+   ========================================================================== */
+
+.archive-shell {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 2rem;
+}
+
+.archive-brand {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  margin-bottom: 0.35rem;
+  text-decoration: none;
+}
+
+.archive-catalog-id {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  background: var(--bg-parchment);
+  border: 1px solid var(--border-hairline);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.archive-intro {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto 2.25rem;
+}
+
+.book-shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.shelf-card {
+  display: flex;
+  gap: 1.15rem;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.shelf-thumb {
+  width: 68px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.shelf-meta h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.2rem;
+  color: var(--ink-dark);
+}
+
+.shelf-meta p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sepia);
+}
+
+.shelf-number {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; animation: none; }
+  .cover-object,
+  .mini-book,
+  .mini-book-cover,
+  .envelope-object,
+  .envelope-flap,
+  .envelope-letter-peek,
+  .modal-backdrop,
+  .modal-panel {
+    transition: none;
+  }
+}
