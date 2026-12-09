@@ -11,33 +11,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="assets/css/archive.css" />
 </head>
 <body>
   <main class="archive-shell">
-    <header class="masthead reveal">
+    <header class="masthead reveal reveal-1">
       <span class="archive-brand">The Little Book Archive</span>
-      <span class="archive-catalog-id">Book Party Exchange · Catalog</span>
+      <span class="archive-catalog-id">Book Party Exchange · 4 Volumes</span>
     </header>
 
-    <section class="archive-intro reveal reveal-delay-1">
-      <h1 class="book-title" style="font-size: clamp(1.9rem, 5vw, 2.5rem);">
+    <section class="archive-intro reveal reveal-2">
+      <h1 class="modal-title" style="padding-right: 0; font-size: clamp(1.9rem, 5vw, 2.5rem);">
         Stories Passed From Hand to Hand
       </h1>
-      <p>
+      <p style="color: var(--ink-muted); margin-top: 0.6rem;">
         Each physical book in this exchange carries a small QR code inside its cover—opening
-        its bibliographic record and a personal note from the reader who brought it.
+        its bibliographic record, story overview, and a personal letter from the reader who brought it.
       </p>
     </section>
 
-    <section class="book-shelf reveal reveal-delay-2" aria-label="Cataloged books">
+    <section class="book-shelf reveal reveal-3" aria-label="Cataloged books">
       <a class="shelf-card" href="books/dompet-ayah-sepatu-ibu.html">
         <img
           class="shelf-thumb"
-          src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1692266010i/197081629.jpg"
+          src="assets/images/001-dompet-ayah-sepatu-ibu.jpg"
           alt="Dompet Ayah Sepatu Ibu cover"
         />
         <div class="shelf-meta">
@@ -46,11 +46,51 @@
           <p>J.S. Khairen · Grasindo (2023)</p>
         </div>
       </a>
+
+      <a class="shelf-card" href="books/crying-doesnt-change-a-thing.html">
+        <img
+          class="shelf-thumb"
+          src="assets/images/002-crying-doesnt-change-a-thing.jpg"
+          alt="Crying Doesn't Change a Thing cover"
+        />
+        <div class="shelf-meta">
+          <span class="shelf-number">Archive No. 002</span>
+          <h2>Crying Doesn't Change a Thing</h2>
+          <p>Park Joon · Noura Books (2019)</p>
+        </div>
+      </a>
+
+      <a class="shelf-card" href="books/elizas-eyes.html">
+        <img
+          class="shelf-thumb"
+          src="assets/images/003-elizas-eyes.jpg"
+          alt="Eliza's Eyes cover"
+        />
+        <div class="shelf-meta">
+          <span class="shelf-number">Archive No. 003</span>
+          <h2>Eliza's Eyes</h2>
+          <p>Tryina D. · Pastel Books (2019)</p>
+        </div>
+      </a>
+
+      <a class="shelf-card" href="books/the-black-circle.html">
+        <img
+          class="shelf-thumb"
+          src="assets/images/004-the-black-circle.jpg"
+          alt="The Black Circle cover"
+        />
+        <div class="shelf-meta">
+          <span class="shelf-number">Archive No. 004</span>
+          <h2>The Black Circle</h2>
+          <p>Tasyarani · Mizan (2019)</p>
+        </div>
+      </a>
     </section>
 
-    <footer class="archive-footer reveal reveal-delay-3">
-      <p>The Little Book Archive · Static Keepsake Edition</p>
+    <footer class="desk-header reveal reveal-4" style="margin-top: 3rem; margin-bottom: 0;">
+      <span class="archive-label" style="font-size: 0.75rem;">The Little Book Archive · Static Keepsake Collection</span>
     </footer>
   </main>
+  <script src="assets/js/archive.js"></script>
 </body>
 </html>
