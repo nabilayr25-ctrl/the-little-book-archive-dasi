@@ -92,13 +92,18 @@
     var elSynopsis = document.getElementById('modal-synopsis-body');
     var elBlurbSources = document.getElementById('blurb-sources');
 
-    if (elBlurb && Array.isArray(data.officialBlurb)) {
-      elBlurb.innerHTML = '';
-      data.officialBlurb.forEach(function (para) {
-        var p = document.createElement('p');
-        p.textContent = para;
-        elBlurb.appendChild(p);
-      });
+    if (elBlurb) {
+      if (Array.isArray(data.officialBlurb) && data.officialBlurb.length > 0) {
+        elBlurb.style.display = '';
+        elBlurb.innerHTML = '';
+        data.officialBlurb.forEach(function (para) {
+          var p = document.createElement('p');
+          p.textContent = para;
+          elBlurb.appendChild(p);
+        });
+      } else {
+        elBlurb.style.display = 'none';
+      }
     }
 
     if (elSynopsis && Array.isArray(data.officialSynopsis)) {
