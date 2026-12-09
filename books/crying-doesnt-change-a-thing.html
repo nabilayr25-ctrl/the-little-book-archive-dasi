@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crying Doesn't Change a Thing — The Little Book Archive</title>
+  <meta
+    name="description"
+    content="Digital companion page for Crying Doesn't Change a Thing by Park Joon — part of The Little Book Archive."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../assets/css/archive.css" />
+</head>
+<body>
+  <main class="desk-shell">
+    <header class="desk-header reveal reveal-1">
+      <a id="archive-label" href="../index.html" class="archive-label">
+        The Little Book Archive · No. 002
+      </a>
+      <p class="desk-intro">Three keepsakes tucked inside this book—tap each to open.</p>
+    </header>
+
+    <section class="keepsake-stack" aria-label="Book keepsakes">
+      <!-- 1. Actual Book Cover (Book Identity) -->
+      <div class="keepsake-item reveal reveal-2">
+        <button
+          id="obj-cover"
+          class="cover-object"
+          type="button"
+          aria-label="Open book identity details"
+        >
+          <img
+            id="cover-image"
+            class="cover-image"
+            src=""
+            alt="Book cover of Crying Doesn't Change a Thing by Park Joon"
+          />
+          <div id="cover-placeholder" class="cover-placeholder" style="display: none;">
+            <span class="cover-placeholder-ornament">Archival Edition</span>
+            <div>
+              <p id="placeholder-title" class="cover-placeholder-title">Crying Doesn't Change a Thing</p>
+              <p id="placeholder-author" class="cover-placeholder-author">Park Joon</p>
+            </div>
+            <span class="cover-placeholder-ornament">The Little Book Archive</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- 2. Miniature Illustrated Book (The Blurb) -->
+      <div class="keepsake-item reveal reveal-3">
+        <div class="mini-book-stage">
+          <button
+            id="obj-mini-book"
+            class="mini-book"
+            type="button"
+            aria-label="Open miniature book to read the blurb"
+          >
+            <span class="mini-book-ribbon" aria-hidden="true"></span>
+            <span class="mini-book-pages" aria-hidden="true"></span>
+            <span class="mini-book-cover" aria-hidden="true">
+              <span class="mini-book-frame">
+                <svg class="mini-book-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M12 6.5C9.5 4.8 6 4.5 3.5 5.2v13c2.5-.7 6-.4 8.5 1.3 2.5-1.7 6-2 8.5-1.3v-13C18 4.5 14.5 4.8 12 6.5Z" />
+                  <path d="M12 6.5v13" />
+                </svg>
+                <span class="mini-book-foil-lines"></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Sealed Envelope (A Little Letter) -->
+      <div class="keepsake-item reveal reveal-4">
+        <div class="envelope-stage">
+          <button
+            id="obj-envelope"
+            class="envelope-object"
+            type="button"
+            aria-label="Open sealed envelope to read a little letter"
+          >
+            <span class="envelope-body" aria-hidden="true"></span>
+            <span class="envelope-letter-peek" aria-hidden="true"></span>
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-seal" aria-hidden="true">L</span>
+            <span class="envelope-hand-note" aria-hidden="true">for the next reader</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal 1: Book Identity -->
+  <div id="modal-identity" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="identity-title" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Close book details">&times;</button>
+      <p class="modal-eyebrow">Book Identity · Archive Record</p>
+      <div class="identity-top">
+        <img id="identity-thumb" class="identity-thumb" src="" alt="" />
+        <div>
+          <h2 id="identity-title" class="modal-title">Crying Doesn't Change a Thing</h2>
+          <p id="identity-author" class="modal-subtitle">by Park Joon</p>
+        </div>
+      </div>
+      <table id="biblio-table" class="biblio-table"></table>
+      <div id="identity-sources" class="source-row"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Official Blurb & Synopsis -->
+  <div id="modal-blurb" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="blurb-modal-title" aria-hidden="true">
+    <div class="modal-panel modal-panel--booklet">
+      <button class="modal-close" type="button" aria-label="Close blurb">&times;</button>
+      <p class="modal-eyebrow">Official Description · Gramedia</p>
+      <h2 id="blurb-modal-title" class="modal-title">About This Book</h2>
+      <p class="modal-subtitle">Publisher description &amp; synopsis</p>
+
+      <blockquote id="modal-blurb-quote" class="blurb-quote"></blockquote>
+
+      <div class="synopsis-block">
+        <h3>Official Synopsis · Noura Books</h3>
+        <div id="modal-synopsis-body"></div>
+      </div>
+
+      <div id="blurb-sources" class="source-row"></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: A Little Letter -->
+  <div id="modal-letter" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title" aria-hidden="true">
+    <div class="modal-panel modal-panel--letter">
+      <button class="modal-close" type="button" aria-label="Close letter">&times;</button>
+      <p class="modal-eyebrow">Tucked Inside</p>
+      <h2 id="letter-modal-title" class="modal-title">A Little Letter</h2>
+      <p id="letter-date" class="letter-date"></p>
+      <div id="letter-body"></div>
+      <span id="letter-status" class="letter-status-pill"></span>
+      <p id="letter-signoff" class="letter-signoff"></p>
+    </div>
+  </div>
+
+  <script>
+    window.BOOK_DATA = {
+      catalogNumber: '002',
+      title: "Crying Doesn't Change a Thing",
+      author: 'Park Joon',
+      coverUrl: '../assets/images/002-crying-doesnt-change-a-thing.jpg',
+      bibliography: [
+        { label: 'Publisher', value: 'Noura Books' },
+        { label: 'First Published', value: 'June 21, 2019' },
+        { label: 'Length', value: '196 pages' },
+        { label: 'ISBN', value: '9786023858521' },
+        { label: 'Language', value: 'Indonesian' }
+      ],
+      officialBlurb: [
+        '“Mungkin hal yang paling kurindukan bukanlah dirimu yang dulu kucintai, melainkan aku yang dulu mencintaimu sepenuh hati.”'
+      ],
+      officialSynopsis: [
+        "Crying Doesn't Change a Thing is an illustrated Korean personal-literature collection by Park Joon, combining prose, short poetry, verses, and reflective journal entries drawn from the author's own life experiences.",
+        'Moving beyond love alone, the book explores his relationship with his father, his time in mandatory military service in South Korea, grief and loss separated by death, and quiet encounters with others—shaped throughout by Korean cultural nuance and honest self-reflection.'
+      ],
+      sources: [
+        {
+          label: 'Gramedia',
+          url: 'https://www.gramedia.com/products/crying-doesnt-change-a-thing'
+        }
+      ],
+      letter: {
+        isPlaceholder: false,
+        dateLabel: 'Tucked inside · Book Party Exchange',
+        salutation: 'To the next reader,',
+        paragraphs: [
+          'Hello, stranger.',
+          "Somehow, this little book has found its way from my shelf to your hands. I don't know where you'll read it, what kind of day you'll be having when you open it, or what you'll think of the story waiting inside.",
+          'But I hope you find something worth keeping between its pages.',
+          'Perhaps a sentence that stays with you longer than expected. Perhaps a character you recognize a little too well. Or perhaps nothing more than a quiet afternoon spent reading.',
+          'Whatever it may be, I hope this book finds its place in your own little world.',
+          "I'm letting it go so it can have another life beyond my bookshelf. And now, that life continues with you.",
+          "Take your time with it. Read it whenever you feel like it. And when the time comes, perhaps you'll pass it along to someone else, too.",
+          "After all, books are rather lovely that way. They get to travel, even when we don't."
+        ],
+        closing: 'Happy reading,',
+        signoff: 'The previous reader'
+      }
+    };
+  </script>
+  <script src="../assets/js/archive.js"></script>
+</body>
+</html>
